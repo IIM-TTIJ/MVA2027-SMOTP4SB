@@ -262,21 +262,14 @@ Tests that need the dataset skip when it is not found.
 
 ## Citation
 
-If you use the dataset, the metrics or this code, please cite the challenge
-reports. The MVA2027 entry is provisional until the report is published around
-May 2027.
+If you use the dataset, the metrics or this code, please cite the MVA2025
+challenge report (which introduced the SMOT4SB dataset extended here and the
+SO-HOTA metric) and the baseline code, both given below. The MVA2027 challenge
+report has not been published yet, so there is no citation for it at this
+point. It is expected around the MVA2027 conference in May 2027 and will be
+added here once available.
 
 ```bibtex
-@inproceedings{kondo2027smotp4sb,
-  title     = {{MVA 2027 Small Multi-Object Tracking and Prediction for
-                Spotting Birds Challenge: Dataset, Methods, and Results}},
-  author    = {Yuki Kondo and Norimichi Ukita and Nanonn Kitbaramee and
-               Masatsugu Kidode and Winners},
-  booktitle = {2027 20th International Conference on Machine Vision and
-               Applications (MVA)},
-  year      = {2027}
-}
-
 @inproceedings{kondo2025smot4sb,
   title     = {{MVA 2025 Small Multi-Object Tracking for Spotting Birds
                 Challenge: Dataset, Methods, and Results}},

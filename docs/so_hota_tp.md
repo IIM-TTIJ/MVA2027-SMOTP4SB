@@ -2,8 +2,9 @@
 
 The Track 2 ranking metric, proposed for the MVA2027 SMOTP4SB Challenge. It
 adapts SO-HOTA, the Track 1 metric introduced for MVA2025, to trajectory
-prediction. Its full definition will be published in the MVA2027 challenge
-report; please cite that report when you use it.
+prediction. Its full definition will appear in the MVA2027 challenge report,
+which has not been published yet; once it is published, please cite it when you
+use the metric.
 
 `evaluation/so_hota_tp.py` is the implementation, and the leaderboard runs the
 same file.
