@@ -1,7 +1,7 @@
 """YOLOv8-L config for SMOT4SB SliceTrain.
 
-This is the primary config corresponding to the DL Team's winning model
-(43.7M params, SO-HOTA 55.205).
+Same architecture as the DL Team's YOLOv8-SMOT-L (43.7M params). The training
+recipe is our reimplementation and does not reproduce their published weights.
 """
 
 _base_ = './yolov8_smot_m.py'

@@ -1,7 +1,8 @@
 """Offline SliceTrain dataset preparation.
 
-Slices high-resolution images (3840x2160) into 1280x1280 patches with
-configurable overlap, and generates corresponding COCO annotations for
+Slices frames into patches with configurable overlap: 1280x1280 for
+3840x2160 frames, 1280x1080 for 1920x1080 frames (patches are never taller
+than the frame), and generates corresponding COCO annotations for
 each patch. Based on the SliceTrain strategy from YOLOv8-SMOT
 (arXiv:2507.12087).
 
@@ -146,11 +147,13 @@ def main() -> None:
             parent = Path(img_info["file_name"]).parent
             patch_fname = f"{parent}/{stem}_p{pi:02d}.jpg"
 
+            px1, py1, px2, py2 = patch
             new_images.append({
                 "id": new_img_id,
                 "file_name": patch_fname,
-                "width": args.patch_size,
-                "height": args.patch_size,
+                # the real patch size: 1280x1080 for a 1920x1080 frame
+                "width": px2 - px1,
+                "height": py2 - py1,
                 "source_file": img_info["file_name"],
                 "patch_coords": list(patch),
             })

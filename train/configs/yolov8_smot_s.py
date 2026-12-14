@@ -1,7 +1,8 @@
 """YOLOv8-S config for SMOT4SB SliceTrain.
 
 Based on DL Team's YOLOv8-SMOT (arXiv:2507.12087).
-Training on 1280x1280 sliced patches from 3840x2160 originals.
+Training on 1280x1280 sliced patches (1280x1080 from 1920x1080 frames).
+The training recipe is our reimplementation, not the authors' own.
 Inference uses full-resolution images (asymmetric strategy).
 """
 

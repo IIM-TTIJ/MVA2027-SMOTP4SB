@@ -81,6 +81,12 @@ Every script resolves paths against the repository, so no path needs editing.
 The dataset README describes the layout, the annotation format, the IMU columns
 and the camera intrinsics.
 
+The frames of the 1920×1080 sequences are stored as PNG although their files are
+named `.jpg` (the 3840×2160 frames are JPEG), as in MVA2025. Readers that detect
+the format from the content, such as OpenCV and PIL, load them correctly;
+decoders that accept only JPEG do not. The files stay as they are until the
+challenge ends, so that the conditions do not change.
+
 ## Track 1: tracking
 
 ### Inference with the published weights
@@ -113,11 +119,16 @@ bash train/scripts/train.sh train/configs/yolov8_smot_l.py 0,1,2,3    # four
 bash train/scripts/eval.sh train/configs/yolov8_smot_l.py work_dirs/yolov8_smot_l/best.pth 0
 ```
 
-The preparation splits train 80/20 by sequence for detector validation; that
-split is separate from `data/traj/split.json`, which the Track 2 results use.
-Training follows the YOLOv8-SMOT paper's SliceTrain: 1280×1280 patches with 20%
-overlap for training, full frames for inference. AdamW (lr 0.001, weight decay
-0.01), cosine schedule, 200 epochs with Mosaic off for the last 15, NMS IoU 0.15.
+For detector validation, the preparation holds out the 26 validation sequences
+in `data/traj/split.json` (the split all results here are scored on) and trains
+on the other 102.
+This is our reimplementation of the YOLOv8-SMOT paper's SliceTrain (the
+authors' training code is not public): 1280×1280 patches (1280×1080 from
+1920×1080 frames) with 20% overlap for training, full frames for inference.
+Our own choices are AdamW (lr 0.001, weight decay 0.01), a cosine schedule, and
+200 epochs from scratch with Mosaic off for the last 15; NMS IoU 0.15 follows
+the authors' inference config. The published weights were not trained with
+this code.
 
 ### Submission
 

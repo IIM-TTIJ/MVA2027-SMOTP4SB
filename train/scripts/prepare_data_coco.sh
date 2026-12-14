@@ -26,30 +26,35 @@ echo "============================================="
 
 mkdir -p "${OUTPUT_DIR}/annotations"
 
-# Step 1: Split train.json into train/val (80/20 by video)
+# Step 1: Split train.json into train/val. The validation sequences are those of
+# data/traj/split.json, the split every result in this repository is scored on,
+# so a detector trained here is never validated or scored on its own training data.
+SPLIT_JSON="${PROJECT_ROOT}/data/traj/split.json"
 echo ""
-echo "=== Step 1: Split annotations into train/val ==="
+echo "=== Step 1: Split annotations into train/val (validation: ${SPLIT_JSON}) ==="
 python3 -c "
 import json, sys
 from pathlib import Path
 
 with open('${COCO_TRAIN_JSON}') as f:
     coco = json.load(f)
+with open('${SPLIT_JSON}') as f:
+    val_names = set(json.load(f)['val_sequences'])
 
-videos = coco.get('videos', [])
-if videos:
-    n_train = int(len(videos) * 0.8)
-    train_video_ids = set(v['id'] for v in videos[:n_train])
-    val_video_ids = set(v['id'] for v in videos[n_train:])
-    train_imgs = [img for img in coco['images'] if img.get('video_id') in train_video_ids]
-    val_imgs = [img for img in coco['images'] if img.get('video_id') in val_video_ids]
-else:
-    # fallback: split by image sequence prefix
-    prefixes = sorted(set(img['file_name'].split('/')[0] for img in coco['images']))
-    n_train = int(len(prefixes) * 0.8)
-    train_prefixes = set(prefixes[:n_train])
-    train_imgs = [img for img in coco['images'] if img['file_name'].split('/')[0] in train_prefixes]
-    val_imgs = [img for img in coco['images'] if img['file_name'].split('/')[0] not in train_prefixes]
+# sequence name of each image: from 'videos' when present, else the folder in file_name
+video_names = {v['id']: v['name'] for v in coco.get('videos', [])}
+def seq_name(img):
+    if video_names:
+        return video_names[img['video_id']]
+    return img['file_name'].split('/')[0]
+
+found = set(seq_name(img) for img in coco['images'])
+missing = sorted(val_names - found)
+if missing:
+    sys.exit(f'validation sequences not found in ${COCO_TRAIN_JSON}: {missing}')
+
+train_imgs = [img for img in coco['images'] if seq_name(img) not in val_names]
+val_imgs = [img for img in coco['images'] if seq_name(img) in val_names]
 
 train_img_ids = set(img['id'] for img in train_imgs)
 val_img_ids = set(img['id'] for img in val_imgs)
@@ -69,7 +74,7 @@ print(f'Val:   {len(val_imgs)} images, {len(val_anns)} annotations')
 "
 
 echo ""
-echo "=== Step 2: Slice training images (1280x1280, 20% overlap) ==="
+echo "=== Step 2: Slice training images (1280x1280 patches, 1280x1080 from 1920x1080 frames, 20% overlap) ==="
 python "${PROJECT_ROOT}/tools/slice_dataset.py" \
     --coco-json "${OUTPUT_DIR}/annotations/train_full.json" \
     --image-root "$IMAGE_ROOT" \
