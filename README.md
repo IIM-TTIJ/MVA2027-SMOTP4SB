@@ -15,6 +15,7 @@ One repository serves both tracks.
 - CodaBench, Track 1: https://www.codabench.org/competitions/18322/
 - CodaBench, Track 2: https://www.codabench.org/competitions/18323/
 - Dataset (Google Drive), available from November 14, 2026: Track 1 https://drive.google.com/drive/folders/1YAhlo9jezygU50MhTW1YCXiJgAFqQlR-, Track 2 https://drive.google.com/drive/folders/1tg6ex1LYFSsSUcF32zg1i0u58nPtoz0D
+- Mirror of the dataset, for when Google Drive says "Quota exceeded": https://huggingface.co/datasets/Yuki-11/SMOTP4SB (same files; the Google Drive version is the official one)
 
 The tracks are independent competitions; you can enter either or both. Track 2
 gives video, not trajectories, so a Track 2 entry tracks the birds itself
